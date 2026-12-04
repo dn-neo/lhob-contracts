@@ -1,0 +1,107 @@
+syntax = "proto3";
+
+package inventory.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/dn-neo/lhob-contracts/gen/go/inventory/v1;inventoryv1";
+
+// InventoryService owns products and their stock. api calls it to show
+// products, to reserve stock for an order, and to give the stock back when
+// the order fails.
+//
+// Errors are standard gRPC status codes. Each RPC lists the ones it returns
+// on purpose; any other code (INTERNAL, UNAVAILABLE, DEADLINE_EXCEEDED, ...)
+// means the call failed for a reason the caller can't fix.
+service InventoryService {
+  // ListProducts returns every product.
+  rpc ListProducts(ListProductsRequest) returns (ListProductsResponse);
+
+  // GetProduct returns one product.
+  //
+  // INVALID_ARGUMENT: product_id is not positive.
+  // NOT_FOUND: no product has that ID.
+  rpc GetProduct(GetProductRequest) returns (GetProductResponse);
+
+  // ReserveStock takes quantity items of a product out of stock for an order
+  // and records the price at that moment, so the caller knows what to charge.
+  // Not safe to retry: a retry after a timeout can reserve the stock twice.
+  //
+  // INVALID_ARGUMENT: order_id is empty, or product_id or quantity is not
+  // positive.
+  // NOT_FOUND: no product has that ID.
+  // FAILED_PRECONDITION: the product has fewer than quantity items in stock.
+  rpc ReserveStock(ReserveStockRequest) returns (ReserveStockResponse);
+
+  // ReleaseStock puts a reservation's items back in stock. Calling it again
+  // for a reservation that is already released succeeds and changes nothing,
+  // so it is safe to retry.
+  //
+  // INVALID_ARGUMENT: reservation_id is not positive.
+  // NOT_FOUND: no reservation has that ID.
+  rpc ReleaseStock(ReleaseStockRequest) returns (ReleaseStockResponse);
+}
+
+// Product is something you can order.
+message Product {
+  int64 id = 1;
+  string name = 2;
+  // Price of one item, in cents.
+  int64 price_cents = 3;
+  // Items in stock and not reserved.
+  int32 stock = 4;
+}
+
+// Reservation is stock set aside for one order.
+message Reservation {
+  int64 id = 1;
+  string order_id = 2;
+  int64 product_id = 3;
+  int32 quantity = 4;
+  // The product's price when the stock was reserved, in cents. The order is
+  // charged unit_price_cents * quantity.
+  int64 unit_price_cents = 5;
+  ReservationStatus status = 6;
+  google.protobuf.Timestamp created_at = 7;
+}
+
+enum ReservationStatus {
+  RESERVATION_STATUS_UNSPECIFIED = 0;
+  // The items are held for the order.
+  RESERVATION_STATUS_RESERVED = 1;
+  // The items went back in stock.
+  RESERVATION_STATUS_RELEASED = 2;
+}
+
+message ListProductsRequest {}
+
+message ListProductsResponse {
+  repeated Product products = 1;
+}
+
+message GetProductRequest {
+  int64 product_id = 1;
+}
+
+message GetProductResponse {
+  Product product = 1;
+}
+
+message ReserveStockRequest {
+  // The order the stock is for, as api assigned it (a UUID).
+  string order_id = 1;
+  int64 product_id = 2;
+  int32 quantity = 3;
+}
+
+message ReserveStockResponse {
+  Reservation reservation = 1;
+}
+
+message ReleaseStockRequest {
+  int64 reservation_id = 1;
+}
+
+message ReleaseStockResponse {
+  Reservation reservation = 1;
+}

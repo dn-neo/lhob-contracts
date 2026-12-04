@@ -1,0 +1,41 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.x"
+
+      # buf takes about a minute to compile, so keep ./bin between runs. The
+      # key changes when a tool version in the Makefile changes.
+      - uses: actions/cache@v4
+        with:
+          path: bin
+          key: tools-${{ runner.os }}-${{ hashFiles('Makefile') }}
+
+      - name: Lint and format
+        run: make lint
+
+      - name: Generated code is up to date
+        run: make check-gen
+
+      - name: Build
+        run: make build
+
+      # Fails if this PR would break a service built against main: a removed
+      # or renumbered field, a changed type, a renamed RPC, ...
+      - name: No breaking changes against main
+        if: github.event_name == 'pull_request'
+        run: make breaking AGAINST="https://github.com/${{ github.repository }}.git#branch=main"

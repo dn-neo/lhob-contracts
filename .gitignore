@@ -1,0 +1,2 @@
+# buf and protoc plugins, installed by `make tools`
+/bin/

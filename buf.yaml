@@ -1,0 +1,13 @@
+# The .proto files live in proto/. Their paths under it have to match their
+# package: proto/inventory/v1/*.proto is package inventory.v1.
+version: v2
+modules:
+  - path: proto
+lint:
+  use:
+    - STANDARD
+breaking:
+  # FILE is the strictest set: it catches anything that breaks the wire
+  # format, JSON, or code generated from an older version.
+  use:
+    - FILE
