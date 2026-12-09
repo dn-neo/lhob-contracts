@@ -23,7 +23,7 @@ message User {
 message GetUserRequest { string id = 1; }
 message GetUserResponse { User user = 1; }
 
-message PutUserRequest { string id = 1; }
+message PutUserRequest { User updatedUser = 1; }
 message PutUserResponse { User user = 1; }
 
 message DeleteUserRequest { string id = 1; }
