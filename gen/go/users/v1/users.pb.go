@@ -172,7 +172,7 @@ func (x *GetUserResponse) GetUser() *User {
 
 type PutUserRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	UpdatedUser   *User                  `protobuf:"bytes,1,opt,name=updatedUser,proto3" json:"updatedUser,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -207,11 +207,11 @@ func (*PutUserRequest) Descriptor() ([]byte, []int) {
 	return file_proto_users_v1_users_proto_rawDescGZIP(), []int{3}
 }
 
-func (x *PutUserRequest) GetId() string {
+func (x *PutUserRequest) GetUpdatedUser() *User {
 	if x != nil {
-		return x.Id
+		return x.UpdatedUser
 	}
-	return ""
+	return nil
 }
 
 type PutUserResponse struct {
@@ -534,9 +534,9 @@ const file_proto_users_v1_users_proto_rawDesc = "" +
 	"\x0eGetUserRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"5\n" +
 	"\x0fGetUserResponse\x12\"\n" +
-	"\x04user\x18\x01 \x01(\v2\x0e.users.v1.UserR\x04user\" \n" +
-	"\x0ePutUserRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"5\n" +
+	"\x04user\x18\x01 \x01(\v2\x0e.users.v1.UserR\x04user\"B\n" +
+	"\x0ePutUserRequest\x120\n" +
+	"\vupdatedUser\x18\x01 \x01(\v2\x0e.users.v1.UserR\vupdatedUser\"5\n" +
 	"\x0fPutUserResponse\x12\"\n" +
 	"\x04user\x18\x01 \x01(\v2\x0e.users.v1.UserR\x04user\"#\n" +
 	"\x11DeleteUserRequest\x12\x0e\n" +
@@ -589,25 +589,26 @@ var file_proto_users_v1_users_proto_goTypes = []any{
 }
 var file_proto_users_v1_users_proto_depIdxs = []int32{
 	0,  // 0: users.v1.GetUserResponse.user:type_name -> users.v1.User
-	0,  // 1: users.v1.PutUserResponse.user:type_name -> users.v1.User
-	0,  // 2: users.v1.DeleteUserResponse.user:type_name -> users.v1.User
-	0,  // 3: users.v1.CreateUserResponse.user:type_name -> users.v1.User
-	0,  // 4: users.v1.ListUsersResponse.users:type_name -> users.v1.User
-	1,  // 5: users.v1.UserService.GetUser:input_type -> users.v1.GetUserRequest
-	7,  // 6: users.v1.UserService.CreateUser:input_type -> users.v1.CreateUserRequest
-	9,  // 7: users.v1.UserService.ListUsers:input_type -> users.v1.ListUsersRequest
-	3,  // 8: users.v1.UserService.PutUser:input_type -> users.v1.PutUserRequest
-	5,  // 9: users.v1.UserService.DeleteUser:input_type -> users.v1.DeleteUserRequest
-	2,  // 10: users.v1.UserService.GetUser:output_type -> users.v1.GetUserResponse
-	8,  // 11: users.v1.UserService.CreateUser:output_type -> users.v1.CreateUserResponse
-	10, // 12: users.v1.UserService.ListUsers:output_type -> users.v1.ListUsersResponse
-	4,  // 13: users.v1.UserService.PutUser:output_type -> users.v1.PutUserResponse
-	11, // 14: users.v1.UserService.DeleteUser:output_type -> google.protobuf.Empty
-	10, // [10:15] is the sub-list for method output_type
-	5,  // [5:10] is the sub-list for method input_type
-	5,  // [5:5] is the sub-list for extension type_name
-	5,  // [5:5] is the sub-list for extension extendee
-	0,  // [0:5] is the sub-list for field type_name
+	0,  // 1: users.v1.PutUserRequest.updatedUser:type_name -> users.v1.User
+	0,  // 2: users.v1.PutUserResponse.user:type_name -> users.v1.User
+	0,  // 3: users.v1.DeleteUserResponse.user:type_name -> users.v1.User
+	0,  // 4: users.v1.CreateUserResponse.user:type_name -> users.v1.User
+	0,  // 5: users.v1.ListUsersResponse.users:type_name -> users.v1.User
+	1,  // 6: users.v1.UserService.GetUser:input_type -> users.v1.GetUserRequest
+	7,  // 7: users.v1.UserService.CreateUser:input_type -> users.v1.CreateUserRequest
+	9,  // 8: users.v1.UserService.ListUsers:input_type -> users.v1.ListUsersRequest
+	3,  // 9: users.v1.UserService.PutUser:input_type -> users.v1.PutUserRequest
+	5,  // 10: users.v1.UserService.DeleteUser:input_type -> users.v1.DeleteUserRequest
+	2,  // 11: users.v1.UserService.GetUser:output_type -> users.v1.GetUserResponse
+	8,  // 12: users.v1.UserService.CreateUser:output_type -> users.v1.CreateUserResponse
+	10, // 13: users.v1.UserService.ListUsers:output_type -> users.v1.ListUsersResponse
+	4,  // 14: users.v1.UserService.PutUser:output_type -> users.v1.PutUserResponse
+	11, // 15: users.v1.UserService.DeleteUser:output_type -> google.protobuf.Empty
+	11, // [11:16] is the sub-list for method output_type
+	6,  // [6:11] is the sub-list for method input_type
+	6,  // [6:6] is the sub-list for extension type_name
+	6,  // [6:6] is the sub-list for extension extendee
+	0,  // [0:6] is the sub-list for field type_name
 }
 
 func init() { file_proto_users_v1_users_proto_init() }
